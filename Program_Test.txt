@@ -1,0 +1,5 @@
+// commentario
+block MyBlock = (param1:str, param2:int)
+add MyBlock = (param1:"Hello", param2: 25)
+mine MyBlock
+print MyBlock

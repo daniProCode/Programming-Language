@@ -36,8 +36,8 @@ Rule 15    type -> LIST
 Rule 16    type -> TUPLE
 Rule 17    type -> DICT
 Rule 18    attribute -> ID TYPEASSIGN type
-Rule 19    attributes -> attributes SEPARATOR attributes
-Rule 20    attributes -> attribute
+Rule 19    attributes -> attribute
+Rule 20    attributes -> attributes SEPARATOR attribute
 Rule 21    new_att -> ID TYPEASSIGN STRING
 Rule 22    new_att -> ID TYPEASSIGN NUM
 Rule 23    new_atts -> new_att
@@ -69,7 +69,7 @@ PLUS                 :
 PRINT                : 6
 RPAREN               : 2 5
 RUN                  : 7
-SEPARATOR            : 19 24
+SEPARATOR            : 20 24
 SLASH                : 
 STAR                 : 
 STR                  : 11
@@ -84,8 +84,8 @@ error                :
 Nonterminals, with rules where they appear
 
 Start                : 0
-attribute            : 20
-attributes           : 2 19 19
+attribute            : 19 20
+attributes           : 2 20
 block_def            : 1
 new_att              : 23 24
 new_atts             : 5 24
@@ -326,8 +326,8 @@ state 21
 state 22
 
     (2) block_def -> BLOCK ID ASSIGN LPAREN . attributes RPAREN
-    (19) attributes -> . attributes SEPARATOR attributes
-    (20) attributes -> . attribute
+    (19) attributes -> . attribute
+    (20) attributes -> . attributes SEPARATOR attribute
     (18) attribute -> . ID TYPEASSIGN type
 
     ID              shift and go to state 24
@@ -358,7 +358,7 @@ state 24
 state 25
 
     (2) block_def -> BLOCK ID ASSIGN LPAREN attributes . RPAREN
-    (19) attributes -> attributes . SEPARATOR attributes
+    (20) attributes -> attributes . SEPARATOR attribute
 
     RPAREN          shift and go to state 31
     SEPARATOR       shift and go to state 32
@@ -366,10 +366,10 @@ state 25
 
 state 26
 
-    (20) attributes -> attribute .
+    (19) attributes -> attribute .
 
-    RPAREN          reduce using rule 20 (attributes -> attribute .)
-    SEPARATOR       reduce using rule 20 (attributes -> attribute .)
+    RPAREN          reduce using rule 19 (attributes -> attribute .)
+    SEPARATOR       reduce using rule 19 (attributes -> attribute .)
 
 
 state 27
@@ -432,15 +432,12 @@ state 31
 
 state 32
 
-    (19) attributes -> attributes SEPARATOR . attributes
-    (19) attributes -> . attributes SEPARATOR attributes
-    (20) attributes -> . attribute
+    (20) attributes -> attributes SEPARATOR . attribute
     (18) attribute -> . ID TYPEASSIGN type
 
     ID              shift and go to state 24
 
-    attributes                     shift and go to state 44
-    attribute                      shift and go to state 26
+    attribute                      shift and go to state 44
 
 state 33
 
@@ -540,14 +537,10 @@ state 43
 
 state 44
 
-    (19) attributes -> attributes SEPARATOR attributes .
-    (19) attributes -> attributes . SEPARATOR attributes
+    (20) attributes -> attributes SEPARATOR attribute .
 
-  ! shift/reduce conflict for SEPARATOR resolved as shift
-    RPAREN          reduce using rule 19 (attributes -> attributes SEPARATOR attributes .)
-    SEPARATOR       shift and go to state 32
-
-  ! SEPARATOR       [ reduce using rule 19 (attributes -> attributes SEPARATOR attributes .) ]
+    RPAREN          reduce using rule 20 (attributes -> attributes SEPARATOR attribute .)
+    SEPARATOR       reduce using rule 20 (attributes -> attributes SEPARATOR attribute .)
 
 
 state 45
@@ -573,7 +566,3 @@ state 47
     RPAREN          reduce using rule 24 (new_atts -> new_atts SEPARATOR new_att .)
     SEPARATOR       reduce using rule 24 (new_atts -> new_atts SEPARATOR new_att .)
 
-WARNING: 
-WARNING: Conflicts:
-WARNING: 
-WARNING: shift/reduce conflict for SEPARATOR in state 44 resolved as shift

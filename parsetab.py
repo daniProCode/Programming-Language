@@ -6,9 +6,9 @@ _tabversion = '3.10'
 
 _lr_method = 'LALR'
 
-_lr_signature = 'ADD ASSIGN BLOCK COMMENT DICT EXPORT FLOAT GE GT ID INT LE LIST LONG LPAREN LT MINE MINUS NE NUM PLUS PRINT RPAREN RUN SEPARATOR SLASH STAR STR STRING TUPLE TYPEASSIGN VAR VIEW WHITESPACEStart : block_def operationsblock_def : BLOCK ID ASSIGN LPAREN attributes RPARENoperations : operation\n                 | operations operationoperation : ADD ID ASSIGN LPAREN new_atts RPAREN\n                | PRINT ID\n                | RUN ID\n                | EXPORT ID\n                | VIEW ID\n                | MINE IDtype : STR\n            | INT\n            | LONG\n            | FLOAT\n            | LIST\n            | TUPLE\n            | DICTattribute : ID TYPEASSIGN typeattributes : attribute\n                 | attributes SEPARATOR attribute\n   new_att : ID TYPEASSIGN STRING\n               | ID TYPEASSIGN NUM\n    new_atts : new_att\n      \t        | new_atts SEPARATOR new_att\n    '
+_lr_signature = 'ADD ASSIGN BLOCK DICT EXPORT FLOAT ID INT LIST LONG LPAREN MINE NUM PRINT RPAREN RUN SEPARATOR STR STRING TUPLE TYPEASSIGN UNCLOSED_STRING VIEWStart : block_listblock_list : block_def operations\n                  | block_def operations block_listblock_def : BLOCK ID ASSIGN LPAREN attributes RPARENoperations : operation\n                 | operations operationoperation : ADD ID ASSIGN LPAREN new_atts RPAREN\n                | PRINT ID\n                | RUN ID\n                | EXPORT ID\n                | VIEW ID\n                | MINE IDtype : STR\n            | INT\n            | LONG\n            | FLOAT\n            | LIST\n            | TUPLE\n            | DICTattribute : ID TYPEASSIGN typeattributes : attribute\n                 | attributes SEPARATOR attribute\n   new_att : ID TYPEASSIGN STRING\n               | ID TYPEASSIGN NUM\n    new_atts : new_att\n      \t        | new_atts SEPARATOR new_att\n    '
     
-_lr_action_items = {'BLOCK':([0,],[3,]),'$end':([1,4,5,13,15,16,17,18,19,34,],[0,-1,-3,-4,-6,-7,-8,-9,-10,-5,]),'ADD':([2,4,5,13,15,16,17,18,19,31,34,],[6,6,-3,-4,-6,-7,-8,-9,-10,-2,-5,]),'PRINT':([2,4,5,13,15,16,17,18,19,31,34,],[7,7,-3,-4,-6,-7,-8,-9,-10,-2,-5,]),'RUN':([2,4,5,13,15,16,17,18,19,31,34,],[8,8,-3,-4,-6,-7,-8,-9,-10,-2,-5,]),'EXPORT':([2,4,5,13,15,16,17,18,19,31,34,],[9,9,-3,-4,-6,-7,-8,-9,-10,-2,-5,]),'VIEW':([2,4,5,13,15,16,17,18,19,31,34,],[10,10,-3,-4,-6,-7,-8,-9,-10,-2,-5,]),'MINE':([2,4,5,13,15,16,17,18,19,31,34,],[11,11,-3,-4,-6,-7,-8,-9,-10,-2,-5,]),'ID':([3,6,7,8,9,10,11,22,23,32,35,],[12,14,15,16,17,18,19,24,27,24,27,]),'ASSIGN':([12,14,],[20,21,]),'LPAREN':([20,21,],[22,23,]),'TYPEASSIGN':([24,27,],[30,33,]),'RPAREN':([25,26,28,29,36,37,38,39,40,41,42,43,44,45,46,47,],[31,-19,34,-23,-18,-11,-12,-13,-14,-15,-16,-17,-20,-21,-22,-24,]),'SEPARATOR':([25,26,28,29,36,37,38,39,40,41,42,43,44,45,46,47,],[32,-19,35,-23,-18,-11,-12,-13,-14,-15,-16,-17,-20,-21,-22,-24,]),'STR':([30,],[37,]),'INT':([30,],[38,]),'LONG':([30,],[39,]),'FLOAT':([30,],[40,]),'LIST':([30,],[41,]),'TUPLE':([30,],[42,]),'DICT':([30,],[43,]),'STRING':([33,],[45,]),'NUM':([33,],[46,]),}
+_lr_action_items = {'BLOCK':([0,5,6,15,17,18,19,20,21,36,],[4,4,-5,-6,-8,-9,-10,-11,-12,-7,]),'$end':([1,2,5,6,14,15,17,18,19,20,21,36,],[0,-1,-2,-5,-3,-6,-8,-9,-10,-11,-12,-7,]),'ADD':([3,5,6,15,17,18,19,20,21,33,36,],[7,7,-5,-6,-8,-9,-10,-11,-12,-4,-7,]),'PRINT':([3,5,6,15,17,18,19,20,21,33,36,],[8,8,-5,-6,-8,-9,-10,-11,-12,-4,-7,]),'RUN':([3,5,6,15,17,18,19,20,21,33,36,],[9,9,-5,-6,-8,-9,-10,-11,-12,-4,-7,]),'EXPORT':([3,5,6,15,17,18,19,20,21,33,36,],[10,10,-5,-6,-8,-9,-10,-11,-12,-4,-7,]),'VIEW':([3,5,6,15,17,18,19,20,21,33,36,],[11,11,-5,-6,-8,-9,-10,-11,-12,-4,-7,]),'MINE':([3,5,6,15,17,18,19,20,21,33,36,],[12,12,-5,-6,-8,-9,-10,-11,-12,-4,-7,]),'ID':([4,7,8,9,10,11,12,24,25,34,37,],[13,16,17,18,19,20,21,26,29,26,29,]),'ASSIGN':([13,16,],[22,23,]),'LPAREN':([22,23,],[24,25,]),'TYPEASSIGN':([26,29,],[32,35,]),'RPAREN':([27,28,30,31,38,39,40,41,42,43,44,45,46,47,48,49,],[33,-21,36,-25,-20,-13,-14,-15,-16,-17,-18,-19,-22,-23,-24,-26,]),'SEPARATOR':([27,28,30,31,38,39,40,41,42,43,44,45,46,47,48,49,],[34,-21,37,-25,-20,-13,-14,-15,-16,-17,-18,-19,-22,-23,-24,-26,]),'STR':([32,],[39,]),'INT':([32,],[40,]),'LONG':([32,],[41,]),'FLOAT':([32,],[42,]),'LIST':([32,],[43,]),'TUPLE':([32,],[44,]),'DICT':([32,],[45,]),'STRING':([35,],[47,]),'NUM':([35,],[48,]),}
 
 _lr_action = {}
 for _k, _v in _lr_action_items.items():
@@ -17,7 +17,7 @@ for _k, _v in _lr_action_items.items():
       _lr_action[_x][_k] = _y
 del _lr_action_items
 
-_lr_goto_items = {'Start':([0,],[1,]),'block_def':([0,],[2,]),'operations':([2,],[4,]),'operation':([2,4,],[5,13,]),'attributes':([22,],[25,]),'attribute':([22,32,],[26,44,]),'new_atts':([23,],[28,]),'new_att':([23,35,],[29,47,]),'type':([30,],[36,]),}
+_lr_goto_items = {'Start':([0,],[1,]),'block_list':([0,5,],[2,14,]),'block_def':([0,5,],[3,3,]),'operations':([3,],[5,]),'operation':([3,5,],[6,15,]),'attributes':([24,],[27,]),'attribute':([24,34,],[28,46,]),'new_atts':([25,],[30,]),'new_att':([25,37,],[31,49,]),'type':([32,],[38,]),}
 
 _lr_goto = {}
 for _k, _v in _lr_goto_items.items():
@@ -27,28 +27,30 @@ for _k, _v in _lr_goto_items.items():
 del _lr_goto_items
 _lr_productions = [
   ("S' -> Start","S'",1,None,None,None),
-  ('Start -> block_def operations','Start',2,'p_start','A3.py',101),
-  ('block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN','block_def',6,'p_block_definition','A3.py',105),
-  ('operations -> operation','operations',1,'p_block_operations','A3.py',109),
-  ('operations -> operations operation','operations',2,'p_block_operations','A3.py',110),
-  ('operation -> ADD ID ASSIGN LPAREN new_atts RPAREN','operation',6,'p_block_operation','A3.py',116),
-  ('operation -> PRINT ID','operation',2,'p_block_operation','A3.py',117),
-  ('operation -> RUN ID','operation',2,'p_block_operation','A3.py',118),
-  ('operation -> EXPORT ID','operation',2,'p_block_operation','A3.py',119),
-  ('operation -> VIEW ID','operation',2,'p_block_operation','A3.py',120),
-  ('operation -> MINE ID','operation',2,'p_block_operation','A3.py',121),
-  ('type -> STR','type',1,'p_type','A3.py',149),
-  ('type -> INT','type',1,'p_type','A3.py',150),
-  ('type -> LONG','type',1,'p_type','A3.py',151),
-  ('type -> FLOAT','type',1,'p_type','A3.py',152),
-  ('type -> LIST','type',1,'p_type','A3.py',153),
-  ('type -> TUPLE','type',1,'p_type','A3.py',154),
-  ('type -> DICT','type',1,'p_type','A3.py',155),
-  ('attribute -> ID TYPEASSIGN type','attribute',3,'p_attribute','A3.py',160),
-  ('attributes -> attribute','attributes',1,'p_attributes','A3.py',164),
-  ('attributes -> attributes SEPARATOR attribute','attributes',3,'p_attributes','A3.py',165),
-  ('new_att -> ID TYPEASSIGN STRING','new_att',3,'p_new_attribute','A3.py',173),
-  ('new_att -> ID TYPEASSIGN NUM','new_att',3,'p_new_attribute','A3.py',174),
-  ('new_atts -> new_att','new_atts',1,'p_new_attributes','A3.py',183),
-  ('new_atts -> new_atts SEPARATOR new_att','new_atts',3,'p_new_attributes','A3.py',184),
+  ('Start -> block_list','Start',1,'p_start','A3.py',167),
+  ('block_list -> block_def operations','block_list',2,'p_block_list','A3.py',171),
+  ('block_list -> block_def operations block_list','block_list',3,'p_block_list','A3.py',172),
+  ('block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN','block_def',6,'p_block_definition','A3.py',179),
+  ('operations -> operation','operations',1,'p_block_operations','A3.py',202),
+  ('operations -> operations operation','operations',2,'p_block_operations','A3.py',203),
+  ('operation -> ADD ID ASSIGN LPAREN new_atts RPAREN','operation',6,'p_block_operation','A3.py',209),
+  ('operation -> PRINT ID','operation',2,'p_block_operation','A3.py',210),
+  ('operation -> RUN ID','operation',2,'p_block_operation','A3.py',211),
+  ('operation -> EXPORT ID','operation',2,'p_block_operation','A3.py',212),
+  ('operation -> VIEW ID','operation',2,'p_block_operation','A3.py',213),
+  ('operation -> MINE ID','operation',2,'p_block_operation','A3.py',214),
+  ('type -> STR','type',1,'p_type','A3.py',282),
+  ('type -> INT','type',1,'p_type','A3.py',283),
+  ('type -> LONG','type',1,'p_type','A3.py',284),
+  ('type -> FLOAT','type',1,'p_type','A3.py',285),
+  ('type -> LIST','type',1,'p_type','A3.py',286),
+  ('type -> TUPLE','type',1,'p_type','A3.py',287),
+  ('type -> DICT','type',1,'p_type','A3.py',288),
+  ('attribute -> ID TYPEASSIGN type','attribute',3,'p_attribute','A3.py',293),
+  ('attributes -> attribute','attributes',1,'p_attributes','A3.py',297),
+  ('attributes -> attributes SEPARATOR attribute','attributes',3,'p_attributes','A3.py',298),
+  ('new_att -> ID TYPEASSIGN STRING','new_att',3,'p_new_attribute','A3.py',306),
+  ('new_att -> ID TYPEASSIGN NUM','new_att',3,'p_new_attribute','A3.py',307),
+  ('new_atts -> new_att','new_atts',1,'p_new_attributes','A3.py',314),
+  ('new_atts -> new_atts SEPARATOR new_att','new_atts',3,'p_new_attributes','A3.py',315),
 ]

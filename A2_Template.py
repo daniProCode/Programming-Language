@@ -159,7 +159,7 @@ def main():
   parser = yacc.yacc()
 
   # Read the file
-  with open("Program_Test.txt", "r") as f:
+  with open("Program_Test_1.txt", "r") as f:
     data = f.read()
 
   # Parse the file

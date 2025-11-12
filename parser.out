@@ -2,109 +2,93 @@ Created by PLY version 3.11 (http://www.dabeaz.com/ply)
 
 Unused terminals:
 
-    COMMENT
-    GE
-    GT
-    LE
-    LT
-    MINUS
-    NE
-    PLUS
-    SLASH
-    STAR
-    VAR
-    WHITESPACE
+    UNCLOSED_STRING
 
 Grammar
 
 Rule 0     S' -> Start
-Rule 1     Start -> block_def operations
-Rule 2     block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN
-Rule 3     operations -> operation
-Rule 4     operations -> operations operation
-Rule 5     operation -> ADD ID ASSIGN LPAREN new_atts RPAREN
-Rule 6     operation -> PRINT ID
-Rule 7     operation -> RUN ID
-Rule 8     operation -> EXPORT ID
-Rule 9     operation -> VIEW ID
-Rule 10    operation -> MINE ID
-Rule 11    type -> STR
-Rule 12    type -> INT
-Rule 13    type -> LONG
-Rule 14    type -> FLOAT
-Rule 15    type -> LIST
-Rule 16    type -> TUPLE
-Rule 17    type -> DICT
-Rule 18    attribute -> ID TYPEASSIGN type
-Rule 19    attributes -> attribute
-Rule 20    attributes -> attributes SEPARATOR attribute
-Rule 21    new_att -> ID TYPEASSIGN STRING
-Rule 22    new_att -> ID TYPEASSIGN NUM
-Rule 23    new_atts -> new_att
-Rule 24    new_atts -> new_atts SEPARATOR new_att
+Rule 1     Start -> block_list
+Rule 2     block_list -> block_def operations
+Rule 3     block_list -> block_def operations block_list
+Rule 4     block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN
+Rule 5     operations -> operation
+Rule 6     operations -> operations operation
+Rule 7     operation -> ADD ID ASSIGN LPAREN new_atts RPAREN
+Rule 8     operation -> PRINT ID
+Rule 9     operation -> RUN ID
+Rule 10    operation -> EXPORT ID
+Rule 11    operation -> VIEW ID
+Rule 12    operation -> MINE ID
+Rule 13    type -> STR
+Rule 14    type -> INT
+Rule 15    type -> LONG
+Rule 16    type -> FLOAT
+Rule 17    type -> LIST
+Rule 18    type -> TUPLE
+Rule 19    type -> DICT
+Rule 20    attribute -> ID TYPEASSIGN type
+Rule 21    attributes -> attribute
+Rule 22    attributes -> attributes SEPARATOR attribute
+Rule 23    new_att -> ID TYPEASSIGN STRING
+Rule 24    new_att -> ID TYPEASSIGN NUM
+Rule 25    new_atts -> new_att
+Rule 26    new_atts -> new_atts SEPARATOR new_att
 
 Terminals, with rules where they appear
 
-ADD                  : 5
-ASSIGN               : 2 5
-BLOCK                : 2
-COMMENT              : 
-DICT                 : 17
-EXPORT               : 8
-FLOAT                : 14
-GE                   : 
-GT                   : 
-ID                   : 2 5 6 7 8 9 10 18 21 22
-INT                  : 12
-LE                   : 
-LIST                 : 15
-LONG                 : 13
-LPAREN               : 2 5
-LT                   : 
-MINE                 : 10
-MINUS                : 
-NE                   : 
-NUM                  : 22
-PLUS                 : 
-PRINT                : 6
-RPAREN               : 2 5
-RUN                  : 7
-SEPARATOR            : 20 24
-SLASH                : 
-STAR                 : 
-STR                  : 11
-STRING               : 21
-TUPLE                : 16
-TYPEASSIGN           : 18 21 22
-VAR                  : 
-VIEW                 : 9
-WHITESPACE           : 
+ADD                  : 7
+ASSIGN               : 4 7
+BLOCK                : 4
+DICT                 : 19
+EXPORT               : 10
+FLOAT                : 16
+ID                   : 4 7 8 9 10 11 12 20 23 24
+INT                  : 14
+LIST                 : 17
+LONG                 : 15
+LPAREN               : 4 7
+MINE                 : 12
+NUM                  : 24
+PRINT                : 8
+RPAREN               : 4 7
+RUN                  : 9
+SEPARATOR            : 22 26
+STR                  : 13
+STRING               : 23
+TUPLE                : 18
+TYPEASSIGN           : 20 23 24
+UNCLOSED_STRING      : 
+VIEW                 : 11
 error                : 
 
 Nonterminals, with rules where they appear
 
 Start                : 0
-attribute            : 19 20
-attributes           : 2 20
-block_def            : 1
-new_att              : 23 24
-new_atts             : 5 24
-operation            : 3 4
-operations           : 1 4
-type                 : 18
+attribute            : 21 22
+attributes           : 4 22
+block_def            : 2 3
+block_list           : 1 3
+new_att              : 25 26
+new_atts             : 7 26
+operation            : 5 6
+operations           : 2 3 6
+type                 : 20
 
 Parsing method: LALR
 
 state 0
 
     (0) S' -> . Start
-    (1) Start -> . block_def operations
-    (2) block_def -> . BLOCK ID ASSIGN LPAREN attributes RPAREN
+    (1) Start -> . block_list
+    (2) block_list -> . block_def operations
+    (3) block_list -> . block_def operations block_list
+    (4) block_def -> . BLOCK ID ASSIGN LPAREN attributes RPAREN
 
-    BLOCK           shift and go to state 3
+    BLOCK           shift and go to state 4
 
     Start                          shift and go to state 1
-    block_def                      shift and go to state 2
+    block_list                     shift and go to state 2
+    block_def                      shift and go to state 3
 
 state 1
 
@@ -114,455 +98,485 @@ state 1
 
 state 2
 
-    (1) Start -> block_def . operations
-    (3) operations -> . operation
-    (4) operations -> . operations operation
-    (5) operation -> . ADD ID ASSIGN LPAREN new_atts RPAREN
-    (6) operation -> . PRINT ID
-    (7) operation -> . RUN ID
-    (8) operation -> . EXPORT ID
-    (9) operation -> . VIEW ID
-    (10) operation -> . MINE ID
+    (1) Start -> block_list .
 
-    ADD             shift and go to state 6
-    PRINT           shift and go to state 7
-    RUN             shift and go to state 8
-    EXPORT          shift and go to state 9
-    VIEW            shift and go to state 10
-    MINE            shift and go to state 11
+    $end            reduce using rule 1 (Start -> block_list .)
 
-    operations                     shift and go to state 4
-    operation                      shift and go to state 5
 
 state 3
 
-    (2) block_def -> BLOCK . ID ASSIGN LPAREN attributes RPAREN
+    (2) block_list -> block_def . operations
+    (3) block_list -> block_def . operations block_list
+    (5) operations -> . operation
+    (6) operations -> . operations operation
+    (7) operation -> . ADD ID ASSIGN LPAREN new_atts RPAREN
+    (8) operation -> . PRINT ID
+    (9) operation -> . RUN ID
+    (10) operation -> . EXPORT ID
+    (11) operation -> . VIEW ID
+    (12) operation -> . MINE ID
 
-    ID              shift and go to state 12
+    ADD             shift and go to state 7
+    PRINT           shift and go to state 8
+    RUN             shift and go to state 9
+    EXPORT          shift and go to state 10
+    VIEW            shift and go to state 11
+    MINE            shift and go to state 12
 
+    operations                     shift and go to state 5
+    operation                      shift and go to state 6
 
 state 4
 
-    (1) Start -> block_def operations .
-    (4) operations -> operations . operation
-    (5) operation -> . ADD ID ASSIGN LPAREN new_atts RPAREN
-    (6) operation -> . PRINT ID
-    (7) operation -> . RUN ID
-    (8) operation -> . EXPORT ID
-    (9) operation -> . VIEW ID
-    (10) operation -> . MINE ID
+    (4) block_def -> BLOCK . ID ASSIGN LPAREN attributes RPAREN
 
-    $end            reduce using rule 1 (Start -> block_def operations .)
-    ADD             shift and go to state 6
-    PRINT           shift and go to state 7
-    RUN             shift and go to state 8
-    EXPORT          shift and go to state 9
-    VIEW            shift and go to state 10
-    MINE            shift and go to state 11
+    ID              shift and go to state 13
 
-    operation                      shift and go to state 13
 
 state 5
 
-    (3) operations -> operation .
+    (2) block_list -> block_def operations .
+    (3) block_list -> block_def operations . block_list
+    (6) operations -> operations . operation
+    (2) block_list -> . block_def operations
+    (3) block_list -> . block_def operations block_list
+    (7) operation -> . ADD ID ASSIGN LPAREN new_atts RPAREN
+    (8) operation -> . PRINT ID
+    (9) operation -> . RUN ID
+    (10) operation -> . EXPORT ID
+    (11) operation -> . VIEW ID
+    (12) operation -> . MINE ID
+    (4) block_def -> . BLOCK ID ASSIGN LPAREN attributes RPAREN
 
-    ADD             reduce using rule 3 (operations -> operation .)
-    PRINT           reduce using rule 3 (operations -> operation .)
-    RUN             reduce using rule 3 (operations -> operation .)
-    EXPORT          reduce using rule 3 (operations -> operation .)
-    VIEW            reduce using rule 3 (operations -> operation .)
-    MINE            reduce using rule 3 (operations -> operation .)
-    $end            reduce using rule 3 (operations -> operation .)
+    $end            reduce using rule 2 (block_list -> block_def operations .)
+    ADD             shift and go to state 7
+    PRINT           shift and go to state 8
+    RUN             shift and go to state 9
+    EXPORT          shift and go to state 10
+    VIEW            shift and go to state 11
+    MINE            shift and go to state 12
+    BLOCK           shift and go to state 4
 
+    block_def                      shift and go to state 3
+    block_list                     shift and go to state 14
+    operation                      shift and go to state 15
 
 state 6
 
-    (5) operation -> ADD . ID ASSIGN LPAREN new_atts RPAREN
+    (5) operations -> operation .
 
-    ID              shift and go to state 14
+    ADD             reduce using rule 5 (operations -> operation .)
+    PRINT           reduce using rule 5 (operations -> operation .)
+    RUN             reduce using rule 5 (operations -> operation .)
+    EXPORT          reduce using rule 5 (operations -> operation .)
+    VIEW            reduce using rule 5 (operations -> operation .)
+    MINE            reduce using rule 5 (operations -> operation .)
+    BLOCK           reduce using rule 5 (operations -> operation .)
+    $end            reduce using rule 5 (operations -> operation .)
 
 
 state 7
 
-    (6) operation -> PRINT . ID
-
-    ID              shift and go to state 15
-
-
-state 8
-
-    (7) operation -> RUN . ID
+    (7) operation -> ADD . ID ASSIGN LPAREN new_atts RPAREN
 
     ID              shift and go to state 16
 
 
-state 9
+state 8
 
-    (8) operation -> EXPORT . ID
+    (8) operation -> PRINT . ID
 
     ID              shift and go to state 17
 
 
-state 10
+state 9
 
-    (9) operation -> VIEW . ID
+    (9) operation -> RUN . ID
 
     ID              shift and go to state 18
 
 
-state 11
+state 10
 
-    (10) operation -> MINE . ID
+    (10) operation -> EXPORT . ID
 
     ID              shift and go to state 19
 
 
+state 11
+
+    (11) operation -> VIEW . ID
+
+    ID              shift and go to state 20
+
+
 state 12
 
-    (2) block_def -> BLOCK ID . ASSIGN LPAREN attributes RPAREN
+    (12) operation -> MINE . ID
 
-    ASSIGN          shift and go to state 20
+    ID              shift and go to state 21
 
 
 state 13
 
-    (4) operations -> operations operation .
+    (4) block_def -> BLOCK ID . ASSIGN LPAREN attributes RPAREN
 
-    ADD             reduce using rule 4 (operations -> operations operation .)
-    PRINT           reduce using rule 4 (operations -> operations operation .)
-    RUN             reduce using rule 4 (operations -> operations operation .)
-    EXPORT          reduce using rule 4 (operations -> operations operation .)
-    VIEW            reduce using rule 4 (operations -> operations operation .)
-    MINE            reduce using rule 4 (operations -> operations operation .)
-    $end            reduce using rule 4 (operations -> operations operation .)
+    ASSIGN          shift and go to state 22
 
 
 state 14
 
-    (5) operation -> ADD ID . ASSIGN LPAREN new_atts RPAREN
+    (3) block_list -> block_def operations block_list .
 
-    ASSIGN          shift and go to state 21
+    $end            reduce using rule 3 (block_list -> block_def operations block_list .)
 
 
 state 15
 
-    (6) operation -> PRINT ID .
+    (6) operations -> operations operation .
 
-    ADD             reduce using rule 6 (operation -> PRINT ID .)
-    PRINT           reduce using rule 6 (operation -> PRINT ID .)
-    RUN             reduce using rule 6 (operation -> PRINT ID .)
-    EXPORT          reduce using rule 6 (operation -> PRINT ID .)
-    VIEW            reduce using rule 6 (operation -> PRINT ID .)
-    MINE            reduce using rule 6 (operation -> PRINT ID .)
-    $end            reduce using rule 6 (operation -> PRINT ID .)
+    ADD             reduce using rule 6 (operations -> operations operation .)
+    PRINT           reduce using rule 6 (operations -> operations operation .)
+    RUN             reduce using rule 6 (operations -> operations operation .)
+    EXPORT          reduce using rule 6 (operations -> operations operation .)
+    VIEW            reduce using rule 6 (operations -> operations operation .)
+    MINE            reduce using rule 6 (operations -> operations operation .)
+    BLOCK           reduce using rule 6 (operations -> operations operation .)
+    $end            reduce using rule 6 (operations -> operations operation .)
 
 
 state 16
 
-    (7) operation -> RUN ID .
+    (7) operation -> ADD ID . ASSIGN LPAREN new_atts RPAREN
 
-    ADD             reduce using rule 7 (operation -> RUN ID .)
-    PRINT           reduce using rule 7 (operation -> RUN ID .)
-    RUN             reduce using rule 7 (operation -> RUN ID .)
-    EXPORT          reduce using rule 7 (operation -> RUN ID .)
-    VIEW            reduce using rule 7 (operation -> RUN ID .)
-    MINE            reduce using rule 7 (operation -> RUN ID .)
-    $end            reduce using rule 7 (operation -> RUN ID .)
+    ASSIGN          shift and go to state 23
 
 
 state 17
 
-    (8) operation -> EXPORT ID .
+    (8) operation -> PRINT ID .
 
-    ADD             reduce using rule 8 (operation -> EXPORT ID .)
-    PRINT           reduce using rule 8 (operation -> EXPORT ID .)
-    RUN             reduce using rule 8 (operation -> EXPORT ID .)
-    EXPORT          reduce using rule 8 (operation -> EXPORT ID .)
-    VIEW            reduce using rule 8 (operation -> EXPORT ID .)
-    MINE            reduce using rule 8 (operation -> EXPORT ID .)
-    $end            reduce using rule 8 (operation -> EXPORT ID .)
+    ADD             reduce using rule 8 (operation -> PRINT ID .)
+    PRINT           reduce using rule 8 (operation -> PRINT ID .)
+    RUN             reduce using rule 8 (operation -> PRINT ID .)
+    EXPORT          reduce using rule 8 (operation -> PRINT ID .)
+    VIEW            reduce using rule 8 (operation -> PRINT ID .)
+    MINE            reduce using rule 8 (operation -> PRINT ID .)
+    BLOCK           reduce using rule 8 (operation -> PRINT ID .)
+    $end            reduce using rule 8 (operation -> PRINT ID .)
 
 
 state 18
 
-    (9) operation -> VIEW ID .
+    (9) operation -> RUN ID .
 
-    ADD             reduce using rule 9 (operation -> VIEW ID .)
-    PRINT           reduce using rule 9 (operation -> VIEW ID .)
-    RUN             reduce using rule 9 (operation -> VIEW ID .)
-    EXPORT          reduce using rule 9 (operation -> VIEW ID .)
-    VIEW            reduce using rule 9 (operation -> VIEW ID .)
-    MINE            reduce using rule 9 (operation -> VIEW ID .)
-    $end            reduce using rule 9 (operation -> VIEW ID .)
+    ADD             reduce using rule 9 (operation -> RUN ID .)
+    PRINT           reduce using rule 9 (operation -> RUN ID .)
+    RUN             reduce using rule 9 (operation -> RUN ID .)
+    EXPORT          reduce using rule 9 (operation -> RUN ID .)
+    VIEW            reduce using rule 9 (operation -> RUN ID .)
+    MINE            reduce using rule 9 (operation -> RUN ID .)
+    BLOCK           reduce using rule 9 (operation -> RUN ID .)
+    $end            reduce using rule 9 (operation -> RUN ID .)
 
 
 state 19
 
-    (10) operation -> MINE ID .
+    (10) operation -> EXPORT ID .
 
-    ADD             reduce using rule 10 (operation -> MINE ID .)
-    PRINT           reduce using rule 10 (operation -> MINE ID .)
-    RUN             reduce using rule 10 (operation -> MINE ID .)
-    EXPORT          reduce using rule 10 (operation -> MINE ID .)
-    VIEW            reduce using rule 10 (operation -> MINE ID .)
-    MINE            reduce using rule 10 (operation -> MINE ID .)
-    $end            reduce using rule 10 (operation -> MINE ID .)
+    ADD             reduce using rule 10 (operation -> EXPORT ID .)
+    PRINT           reduce using rule 10 (operation -> EXPORT ID .)
+    RUN             reduce using rule 10 (operation -> EXPORT ID .)
+    EXPORT          reduce using rule 10 (operation -> EXPORT ID .)
+    VIEW            reduce using rule 10 (operation -> EXPORT ID .)
+    MINE            reduce using rule 10 (operation -> EXPORT ID .)
+    BLOCK           reduce using rule 10 (operation -> EXPORT ID .)
+    $end            reduce using rule 10 (operation -> EXPORT ID .)
 
 
 state 20
 
-    (2) block_def -> BLOCK ID ASSIGN . LPAREN attributes RPAREN
+    (11) operation -> VIEW ID .
 
-    LPAREN          shift and go to state 22
+    ADD             reduce using rule 11 (operation -> VIEW ID .)
+    PRINT           reduce using rule 11 (operation -> VIEW ID .)
+    RUN             reduce using rule 11 (operation -> VIEW ID .)
+    EXPORT          reduce using rule 11 (operation -> VIEW ID .)
+    VIEW            reduce using rule 11 (operation -> VIEW ID .)
+    MINE            reduce using rule 11 (operation -> VIEW ID .)
+    BLOCK           reduce using rule 11 (operation -> VIEW ID .)
+    $end            reduce using rule 11 (operation -> VIEW ID .)
 
 
 state 21
 
-    (5) operation -> ADD ID ASSIGN . LPAREN new_atts RPAREN
+    (12) operation -> MINE ID .
 
-    LPAREN          shift and go to state 23
+    ADD             reduce using rule 12 (operation -> MINE ID .)
+    PRINT           reduce using rule 12 (operation -> MINE ID .)
+    RUN             reduce using rule 12 (operation -> MINE ID .)
+    EXPORT          reduce using rule 12 (operation -> MINE ID .)
+    VIEW            reduce using rule 12 (operation -> MINE ID .)
+    MINE            reduce using rule 12 (operation -> MINE ID .)
+    BLOCK           reduce using rule 12 (operation -> MINE ID .)
+    $end            reduce using rule 12 (operation -> MINE ID .)
 
 
 state 22
 
-    (2) block_def -> BLOCK ID ASSIGN LPAREN . attributes RPAREN
-    (19) attributes -> . attribute
-    (20) attributes -> . attributes SEPARATOR attribute
-    (18) attribute -> . ID TYPEASSIGN type
+    (4) block_def -> BLOCK ID ASSIGN . LPAREN attributes RPAREN
 
-    ID              shift and go to state 24
+    LPAREN          shift and go to state 24
 
-    attributes                     shift and go to state 25
-    attribute                      shift and go to state 26
 
 state 23
 
-    (5) operation -> ADD ID ASSIGN LPAREN . new_atts RPAREN
-    (23) new_atts -> . new_att
-    (24) new_atts -> . new_atts SEPARATOR new_att
-    (21) new_att -> . ID TYPEASSIGN STRING
-    (22) new_att -> . ID TYPEASSIGN NUM
+    (7) operation -> ADD ID ASSIGN . LPAREN new_atts RPAREN
 
-    ID              shift and go to state 27
+    LPAREN          shift and go to state 25
 
-    new_atts                       shift and go to state 28
-    new_att                        shift and go to state 29
 
 state 24
 
-    (18) attribute -> ID . TYPEASSIGN type
+    (4) block_def -> BLOCK ID ASSIGN LPAREN . attributes RPAREN
+    (21) attributes -> . attribute
+    (22) attributes -> . attributes SEPARATOR attribute
+    (20) attribute -> . ID TYPEASSIGN type
 
-    TYPEASSIGN      shift and go to state 30
+    ID              shift and go to state 26
 
+    attributes                     shift and go to state 27
+    attribute                      shift and go to state 28
 
 state 25
 
-    (2) block_def -> BLOCK ID ASSIGN LPAREN attributes . RPAREN
-    (20) attributes -> attributes . SEPARATOR attribute
+    (7) operation -> ADD ID ASSIGN LPAREN . new_atts RPAREN
+    (25) new_atts -> . new_att
+    (26) new_atts -> . new_atts SEPARATOR new_att
+    (23) new_att -> . ID TYPEASSIGN STRING
+    (24) new_att -> . ID TYPEASSIGN NUM
 
-    RPAREN          shift and go to state 31
-    SEPARATOR       shift and go to state 32
+    ID              shift and go to state 29
 
+    new_atts                       shift and go to state 30
+    new_att                        shift and go to state 31
 
 state 26
 
-    (19) attributes -> attribute .
+    (20) attribute -> ID . TYPEASSIGN type
 
-    RPAREN          reduce using rule 19 (attributes -> attribute .)
-    SEPARATOR       reduce using rule 19 (attributes -> attribute .)
+    TYPEASSIGN      shift and go to state 32
 
 
 state 27
 
-    (21) new_att -> ID . TYPEASSIGN STRING
-    (22) new_att -> ID . TYPEASSIGN NUM
+    (4) block_def -> BLOCK ID ASSIGN LPAREN attributes . RPAREN
+    (22) attributes -> attributes . SEPARATOR attribute
 
-    TYPEASSIGN      shift and go to state 33
+    RPAREN          shift and go to state 33
+    SEPARATOR       shift and go to state 34
 
 
 state 28
 
-    (5) operation -> ADD ID ASSIGN LPAREN new_atts . RPAREN
-    (24) new_atts -> new_atts . SEPARATOR new_att
+    (21) attributes -> attribute .
 
-    RPAREN          shift and go to state 34
-    SEPARATOR       shift and go to state 35
+    RPAREN          reduce using rule 21 (attributes -> attribute .)
+    SEPARATOR       reduce using rule 21 (attributes -> attribute .)
 
 
 state 29
 
-    (23) new_atts -> new_att .
+    (23) new_att -> ID . TYPEASSIGN STRING
+    (24) new_att -> ID . TYPEASSIGN NUM
 
-    RPAREN          reduce using rule 23 (new_atts -> new_att .)
-    SEPARATOR       reduce using rule 23 (new_atts -> new_att .)
+    TYPEASSIGN      shift and go to state 35
 
 
 state 30
 
-    (18) attribute -> ID TYPEASSIGN . type
-    (11) type -> . STR
-    (12) type -> . INT
-    (13) type -> . LONG
-    (14) type -> . FLOAT
-    (15) type -> . LIST
-    (16) type -> . TUPLE
-    (17) type -> . DICT
+    (7) operation -> ADD ID ASSIGN LPAREN new_atts . RPAREN
+    (26) new_atts -> new_atts . SEPARATOR new_att
 
-    STR             shift and go to state 37
-    INT             shift and go to state 38
-    LONG            shift and go to state 39
-    FLOAT           shift and go to state 40
-    LIST            shift and go to state 41
-    TUPLE           shift and go to state 42
-    DICT            shift and go to state 43
+    RPAREN          shift and go to state 36
+    SEPARATOR       shift and go to state 37
 
-    type                           shift and go to state 36
 
 state 31
 
-    (2) block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .
+    (25) new_atts -> new_att .
 
-    ADD             reduce using rule 2 (block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .)
-    PRINT           reduce using rule 2 (block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .)
-    RUN             reduce using rule 2 (block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .)
-    EXPORT          reduce using rule 2 (block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .)
-    VIEW            reduce using rule 2 (block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .)
-    MINE            reduce using rule 2 (block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .)
+    RPAREN          reduce using rule 25 (new_atts -> new_att .)
+    SEPARATOR       reduce using rule 25 (new_atts -> new_att .)
 
 
 state 32
 
-    (20) attributes -> attributes SEPARATOR . attribute
-    (18) attribute -> . ID TYPEASSIGN type
+    (20) attribute -> ID TYPEASSIGN . type
+    (13) type -> . STR
+    (14) type -> . INT
+    (15) type -> . LONG
+    (16) type -> . FLOAT
+    (17) type -> . LIST
+    (18) type -> . TUPLE
+    (19) type -> . DICT
 
-    ID              shift and go to state 24
+    STR             shift and go to state 39
+    INT             shift and go to state 40
+    LONG            shift and go to state 41
+    FLOAT           shift and go to state 42
+    LIST            shift and go to state 43
+    TUPLE           shift and go to state 44
+    DICT            shift and go to state 45
 
-    attribute                      shift and go to state 44
+    type                           shift and go to state 38
 
 state 33
 
-    (21) new_att -> ID TYPEASSIGN . STRING
-    (22) new_att -> ID TYPEASSIGN . NUM
+    (4) block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .
 
-    STRING          shift and go to state 45
-    NUM             shift and go to state 46
+    ADD             reduce using rule 4 (block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .)
+    PRINT           reduce using rule 4 (block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .)
+    RUN             reduce using rule 4 (block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .)
+    EXPORT          reduce using rule 4 (block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .)
+    VIEW            reduce using rule 4 (block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .)
+    MINE            reduce using rule 4 (block_def -> BLOCK ID ASSIGN LPAREN attributes RPAREN .)
 
 
 state 34
 
-    (5) operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .
+    (22) attributes -> attributes SEPARATOR . attribute
+    (20) attribute -> . ID TYPEASSIGN type
 
-    ADD             reduce using rule 5 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
-    PRINT           reduce using rule 5 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
-    RUN             reduce using rule 5 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
-    EXPORT          reduce using rule 5 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
-    VIEW            reduce using rule 5 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
-    MINE            reduce using rule 5 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
-    $end            reduce using rule 5 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
+    ID              shift and go to state 26
 
+    attribute                      shift and go to state 46
 
 state 35
 
-    (24) new_atts -> new_atts SEPARATOR . new_att
-    (21) new_att -> . ID TYPEASSIGN STRING
-    (22) new_att -> . ID TYPEASSIGN NUM
+    (23) new_att -> ID TYPEASSIGN . STRING
+    (24) new_att -> ID TYPEASSIGN . NUM
 
-    ID              shift and go to state 27
+    STRING          shift and go to state 47
+    NUM             shift and go to state 48
 
-    new_att                        shift and go to state 47
 
 state 36
 
-    (18) attribute -> ID TYPEASSIGN type .
+    (7) operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .
 
-    RPAREN          reduce using rule 18 (attribute -> ID TYPEASSIGN type .)
-    SEPARATOR       reduce using rule 18 (attribute -> ID TYPEASSIGN type .)
+    ADD             reduce using rule 7 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
+    PRINT           reduce using rule 7 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
+    RUN             reduce using rule 7 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
+    EXPORT          reduce using rule 7 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
+    VIEW            reduce using rule 7 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
+    MINE            reduce using rule 7 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
+    BLOCK           reduce using rule 7 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
+    $end            reduce using rule 7 (operation -> ADD ID ASSIGN LPAREN new_atts RPAREN .)
 
 
 state 37
 
-    (11) type -> STR .
+    (26) new_atts -> new_atts SEPARATOR . new_att
+    (23) new_att -> . ID TYPEASSIGN STRING
+    (24) new_att -> . ID TYPEASSIGN NUM
 
-    RPAREN          reduce using rule 11 (type -> STR .)
-    SEPARATOR       reduce using rule 11 (type -> STR .)
+    ID              shift and go to state 29
 
+    new_att                        shift and go to state 49
 
 state 38
 
-    (12) type -> INT .
+    (20) attribute -> ID TYPEASSIGN type .
 
-    RPAREN          reduce using rule 12 (type -> INT .)
-    SEPARATOR       reduce using rule 12 (type -> INT .)
+    RPAREN          reduce using rule 20 (attribute -> ID TYPEASSIGN type .)
+    SEPARATOR       reduce using rule 20 (attribute -> ID TYPEASSIGN type .)
 
 
 state 39
 
-    (13) type -> LONG .
+    (13) type -> STR .
 
-    RPAREN          reduce using rule 13 (type -> LONG .)
-    SEPARATOR       reduce using rule 13 (type -> LONG .)
+    RPAREN          reduce using rule 13 (type -> STR .)
+    SEPARATOR       reduce using rule 13 (type -> STR .)
 
 
 state 40
 
-    (14) type -> FLOAT .
+    (14) type -> INT .
 
-    RPAREN          reduce using rule 14 (type -> FLOAT .)
-    SEPARATOR       reduce using rule 14 (type -> FLOAT .)
+    RPAREN          reduce using rule 14 (type -> INT .)
+    SEPARATOR       reduce using rule 14 (type -> INT .)
 
 
 state 41
 
-    (15) type -> LIST .
+    (15) type -> LONG .
 
-    RPAREN          reduce using rule 15 (type -> LIST .)
-    SEPARATOR       reduce using rule 15 (type -> LIST .)
+    RPAREN          reduce using rule 15 (type -> LONG .)
+    SEPARATOR       reduce using rule 15 (type -> LONG .)
 
 
 state 42
 
-    (16) type -> TUPLE .
+    (16) type -> FLOAT .
 
-    RPAREN          reduce using rule 16 (type -> TUPLE .)
-    SEPARATOR       reduce using rule 16 (type -> TUPLE .)
+    RPAREN          reduce using rule 16 (type -> FLOAT .)
+    SEPARATOR       reduce using rule 16 (type -> FLOAT .)
 
 
 state 43
 
-    (17) type -> DICT .
+    (17) type -> LIST .
 
-    RPAREN          reduce using rule 17 (type -> DICT .)
-    SEPARATOR       reduce using rule 17 (type -> DICT .)
+    RPAREN          reduce using rule 17 (type -> LIST .)
+    SEPARATOR       reduce using rule 17 (type -> LIST .)
 
 
 state 44
 
-    (20) attributes -> attributes SEPARATOR attribute .
+    (18) type -> TUPLE .
 
-    RPAREN          reduce using rule 20 (attributes -> attributes SEPARATOR attribute .)
-    SEPARATOR       reduce using rule 20 (attributes -> attributes SEPARATOR attribute .)
+    RPAREN          reduce using rule 18 (type -> TUPLE .)
+    SEPARATOR       reduce using rule 18 (type -> TUPLE .)
 
 
 state 45
 
-    (21) new_att -> ID TYPEASSIGN STRING .
+    (19) type -> DICT .
 
-    RPAREN          reduce using rule 21 (new_att -> ID TYPEASSIGN STRING .)
-    SEPARATOR       reduce using rule 21 (new_att -> ID TYPEASSIGN STRING .)
+    RPAREN          reduce using rule 19 (type -> DICT .)
+    SEPARATOR       reduce using rule 19 (type -> DICT .)
 
 
 state 46
 
-    (22) new_att -> ID TYPEASSIGN NUM .
+    (22) attributes -> attributes SEPARATOR attribute .
 
-    RPAREN          reduce using rule 22 (new_att -> ID TYPEASSIGN NUM .)
-    SEPARATOR       reduce using rule 22 (new_att -> ID TYPEASSIGN NUM .)
+    RPAREN          reduce using rule 22 (attributes -> attributes SEPARATOR attribute .)
+    SEPARATOR       reduce using rule 22 (attributes -> attributes SEPARATOR attribute .)
 
 
 state 47
 
-    (24) new_atts -> new_atts SEPARATOR new_att .
+    (23) new_att -> ID TYPEASSIGN STRING .
 
-    RPAREN          reduce using rule 24 (new_atts -> new_atts SEPARATOR new_att .)
-    SEPARATOR       reduce using rule 24 (new_atts -> new_atts SEPARATOR new_att .)
+    RPAREN          reduce using rule 23 (new_att -> ID TYPEASSIGN STRING .)
+    SEPARATOR       reduce using rule 23 (new_att -> ID TYPEASSIGN STRING .)
+
+
+state 48
+
+    (24) new_att -> ID TYPEASSIGN NUM .
+
+    RPAREN          reduce using rule 24 (new_att -> ID TYPEASSIGN NUM .)
+    SEPARATOR       reduce using rule 24 (new_att -> ID TYPEASSIGN NUM .)
+
+
+state 49
+
+    (26) new_atts -> new_atts SEPARATOR new_att .
+
+    RPAREN          reduce using rule 26 (new_atts -> new_atts SEPARATOR new_att .)
+    SEPARATOR       reduce using rule 26 (new_atts -> new_atts SEPARATOR new_att .)
 

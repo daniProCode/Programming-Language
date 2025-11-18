@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-6 mx auto mt-5"></div>
+                <h1 class="mb-5">Loans</h1>
+
+                <form action="{{ url_for('index') }}" method="Post">
+                    <div class="mb-3">
+                        <label for="borrower" class="form-label">Borrower</label>
+                        <div class="input-group">
+                          <span class="input-group-text" id="basic-addon3">Name</span>
+                          <input type="text" class="form-control" id="borrower" aria-describedby="basic-addon3 basic-addon4" name="borrower">
+                        </div>
+                        <div class="form-text" id="basic-addon4">Enter the name of the borrower.</div>
+                      </div>
+
+                      <div class="mb-3">
+                        <label for="lender" class="form-label">Lender</label>
+                        <div class="input-group">
+                          <span class="input-group-text" id="basic-addon3">Name</span>
+                          <input type="text" class="form-control" id="lender" aria-describedby="basic-addon3 basic-addon4" name="lender">
+                        </div>
+                        <div class="form-text" id="basic-addon4">Enter the lender's name.</div>
+                      </div>
+
+                      <div class="mb-3">
+                        <label for="amount" class="form-label">Amount</label>
+                        <div class="input-group">
+                          <span class="input-group-text" id="basic-addon3">$</span>
+                          <input type="text" class="form-control" id="amount" aria-describedby="basic-addon3 basic-addon4" name="amount">
+                        </div>
+                        <div class="form-text" id="basic-addon4">Enter amount borrowed/lent.</div>
+                      </div>
+
+                      <button class="btn btn-primary">Submit</button>
+                      <style>
+                        .btn-primary {
+                            background-color: blue;
+                            color: white;
+                            padding: 8px 16px;
+                            border: none;
+                            border-radius: 4px;
+                        }
+                      </style>
+                      <style>
+                        .form-text {
+                            font: bold;
+                            font-family: monospace;
+                            font-size: 15px;
+                            color: rgb(123, 33, 4)
+                        }
+                      </style>
+
+                </form>
+
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-6 mx-auto mt-5 text-center">
+
+                <form action="{{ url_for('check') }}">
+                    <button class="btn btn-outline-info">Check</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

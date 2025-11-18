@@ -69,6 +69,9 @@ class Blockchain:
 
         print(f"Block #{new_index} mined with proof: {new_block.proof}")
         return new_block
+    
+    def export(self, f):    
+        json.dump(self.to_json(), f, indent=4)
 
 
 
@@ -265,8 +268,8 @@ def p_block_operation(p):
         
     # EXPORT OPERATION
     elif operation == "export":
-        with open(f"{block_name}_chain.json", "w") as f:
-            json.dump(blockchain.to_json(), f, indent=4)
+        with open(f"blockchain/{block_name}_chain.json", "w") as f:
+            blockchain.export(f)
         print(f"Blockchain exported as {block_name}_chain.json")
     
     # RUN OPERATION (DEMO)
@@ -336,7 +339,7 @@ def main():
   parser = yacc.yacc()
 
   # Read the file
-  with open("blockchain_tests.txt", "r") as f:
+  with open("Program_Test.txt", "r") as f:
     data = f.read()
 
   # Parse the file

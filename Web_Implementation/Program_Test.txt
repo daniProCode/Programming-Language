@@ -1,0 +1,13 @@
+block B1 = (name: str, num: int)
+add B1 = (name: "Alice", num: 5)
+mine B1
+mine B1
+view B1
+print B1
+export B1
+block B2 = (title: str, value: int)
+add B2 = (title: "Task", value: 10)
+mine B2
+view B2
+add B1 = (name: 123, num: "wrong")
+block B1 = (x: int)

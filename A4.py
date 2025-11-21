@@ -13,7 +13,6 @@ class Block:
         self.data = data
         self.proof = proof
         self.previous_hash = previous_hash
-
         self.hash = self.get_hash()
 
     def get_hash(self):
@@ -30,11 +29,6 @@ class Blockchain:
 
     def get_last_block(self):
         return self.chain[-1]
-
-    def add_block(self, new_block):
-        new_block.previous_hash = self.get_last_block().hash
-        new_block.hash = new_block.get_hash()
-        self.chain.append(new_block)
 
     def to_json(self):
         return [vars(block) for block in self.chain]
@@ -54,6 +48,10 @@ class Blockchain:
 
         return computed_hash
     
+    def print_data(self):
+        for i in self.chain:
+            print(i.data)
+    
     def mine(self, data):
         # Creates a new block, mines it, and adds it to the chain.
         last_block = self.get_last_block()
@@ -67,11 +65,13 @@ class Blockchain:
         new_block.hash = final_hash
         self.chain.append(new_block)
 
-        print(f"Block #{new_index} mined with proof: {new_block.proof}")
+        # print(f"Block #{new_index} mined with proof: {new_block.proof}")
         return new_block
     
-    def export(self, f):    
-        json.dump(self.to_json(), f, indent=4)
+    def export(self, filename):  
+          with open(filename, "w") as j:
+            json.dump(self.to_json(), j, indent=4)
+            print(f"Blockchain exported as {filename}")
 
 
 
@@ -268,9 +268,9 @@ def p_block_operation(p):
         
     # EXPORT OPERATION
     elif operation == "export":
-        with open(f"blockchain/{block_name}_chain.json", "w") as f:
-            blockchain.export(f)
-        print(f"Blockchain exported as {block_name}_chain.json")
+        filename = f'{block_name}_chain.json'
+        blockchain.export(filename   )
+        
     
     # RUN OPERATION (DEMO)
     elif operation == "run":
